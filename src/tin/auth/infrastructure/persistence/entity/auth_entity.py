@@ -33,4 +33,5 @@ class AuthEntity(Base):
     oauth_data: Mapped[list[OAuthDataEntity]] = relationship(
         back_populates="auth",
         cascade="all, delete-orphan",
+        lazy="selectin",
     )
